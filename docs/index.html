@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviving the Sony Xperia M2 Dual: LineageOS 15.1 guide</title>
+<meta name="description" content="Installation guide for the Sony Xperia M2 Dual (D2302): from Android 5.1.1 to LineageOS 15.1 (Android 8.1) with Google Play, files, checksums and sources.">
+<meta name="theme-color" content="#1b1b1b">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://muhammadzaini213.github.io/Reviving-Sony-Xperia-Dual/">
+<meta property="og:title" content="Reviving the Sony Xperia M2 Dual">
+<meta property="og:description" content="From Android 5.1.1 to Android 8.1, with every file, checksum and source.">
+<meta property="og:image" content="https://muhammadzaini213.github.io/Reviving-Sony-Xperia-Dual/images/cover.png">
+<style>
+  :root {
+    --bg: #1b1b1b;
+    --panel: #2d2d2d;
+    --panel2: #3a3a3a;
+    --border: #4a4a4a;
+    --accent: #fed001;
+    --accent-bg: #3a3200;
+    --ink-on-accent: #1a1a00;
+    --text: #f2f2f2;
+    --muted: #9a9a9a;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 10; background: rgba(27,27,27,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid #2d2d2d;
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .wordmark {
+    margin: 0; font-size: 18px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 13px; padding: 7px 10px;
+    border-radius: 10px; letter-spacing: .04em;
+  }
+  nav a:hover { color: var(--text); background: var(--panel); }
+  @media (max-width: 640px) { nav a.opt { display: none; } }
+
+  /* Buttons, pills and cards */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 16px; text-decoration: none; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--ink-on-accent); font-weight: 600; }
+  .btn.primary:hover { background: #ffe03d; }
+  .btn.ghost { background: var(--panel); border-color: var(--accent); color: var(--accent); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
+    border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px #fed00188; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  }
+  .label {
+    margin: 0 0 10px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid #262626; }
+  h2.title { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+  p.lead { margin: 0 0 28px; color: var(--muted); max-width: 640px; }
+
+  /* Hero */
+  .hero { padding: 64px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { margin: 16px 0 14px; font-size: clamp(32px, 5vw, 50px); line-height: 1.08; letter-spacing: -.01em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { margin: 0 0 26px; color: var(--muted); font-size: 17px; max-width: 520px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .fine { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+
+  /* Phone and terminal mock */
+  .stage { position: relative; height: 420px; }
+  .receiver {
+    position: absolute; right: 0; top: 0; width: 86%; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: 0 30px 60px #0008;
+  }
+  .receiver .bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .receiver .bar b { color: var(--accent); letter-spacing: .18em; font-size: 13px; }
+  .receiver .bar .pill { margin-left: auto; padding: 4px 9px; font-size: 10.5px; }
+  .log { white-space: pre; overflow: hidden; height: 250px; background: #141414; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-family: var(--mono); font-size: 10px; color: #bdbdbd; line-height: 1.6; }
+  .phone {
+    position: absolute; left: 0; bottom: 0; width: 210px; height: 360px; background: #111;
+    border: 2px solid #3a3a3a; border-radius: 28px; padding: 12px 9px; box-shadow: 0 30px 60px #000a;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 16px; display: block; }
+  .log b { color: var(--accent); font-weight: 400; }
+  @media (max-width: 860px) { .stage { height: 400px; max-width: 520px; } }
+  @media (max-width: 480px) { .phone { width: 170px; height: 300px; } .receiver { width: 92%; } }
+
+  /* Features */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid3 { grid-template-columns: 1fr; } }
+  .feature h3 { margin: 0 0 6px; font-size: 16px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+  .icon {
+    width: 38px; height: 38px; border-radius: 10px; background: var(--accent-bg);
+    border: 1px solid var(--accent); display: grid; place-items: center; margin-bottom: 14px;
+  }
+  .icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: step; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .step { position: relative; padding-top: 52px; }
+  .step::before {
+    counter-increment: step; content: counter(step); position: absolute; top: 16px; left: 18px;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--ink-on-accent);
+    font-weight: 700; font-size: 13px; display: grid; place-items: center;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* Downloads */
+  .downloads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .downloads { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .downloads { grid-template-columns: 1fr; } }
+  .dl { display: flex; flex-direction: column; gap: 12px; }
+  .dl.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .dl h3 { margin: 0; font-size: 17px; }
+  .dl .req { color: var(--muted); font-size: 12.5px; margin: -6px 0 0; }
+  .dl .files { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .dl .files .btn { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 13px; padding: 9px 12px; }
+  .dl .files .btn small { font-family: var(--mono); font-size: 11px; opacity: .75; white-space: nowrap; }
+  .release-meta { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+  .release-meta code { font-family: var(--mono); color: var(--accent); }
+
+  /* Tables */
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #3a3a3a; }
+  th { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td:first-child { color: var(--text); }
+  td.y { color: var(--accent); }
+  td.n { color: var(--muted); }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+  .notes ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .notes li { margin: 6px 0; }
+  .notes li b { color: var(--text); font-weight: 600; }
+  code.k { font-family: var(--mono); font-size: 12.5px; color: var(--accent); background: #1b1b1b; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+
+  footer { border-top: 1px solid #262626; padding: 30px 0 40px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  footer .spacer { flex: 1; }
+  .receiver { left: 0; right: auto; }
+  .phone { left: auto; right: 0; }
+  .hash { font-family: var(--mono); font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; margin: 0; }
+  .warn { border-color: var(--accent); margin: 0 0 28px; }
+  .warn p { margin: 0; color: var(--muted); font-size: 14px; }
+  .warn b { color: var(--text); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt=""><span class="wordmark">Xperia M2</span></a>
+    <nav>
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#status">Status</a>
+      <a href="#files">Files</a>
+      <a href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><span class="dot"></span>Sony D2302 · eagle · LineageOS 15.1</span>
+        <h1>A 2014 phone, <em>back in use</em></h1>
+        <p>An installation guide for the Sony Xperia M2 Dual: from Android 5.1.1 to Android 8.1 with Google Play, using a Linux computer.</p>
+        <div class="cta">
+          <a class="btn primary" href="Xperia-M2-Dual-LineageOS-Guide.pdf">Read the guide (PDF)</a>
+          <a class="btn ghost" href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual">View on GitHub</a>
+        </div>
+        <div class="fine">26 pages · English · free under GPL-3.0</div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="receiver">
+          <div class="bar"><b>TERMINAL</b></div>
+          <div class="log"><b>$</b> adb reboot bootloader
+<b>$</b> fastboot boot twrp.img
+<b>$</b> adb shell twrp wipe system
+<b>$</b> adb shell twrp wipe data
+<b>$</b> adb push lineage.zip ...
+<b>$</b> adb shell twrp install ...
+<b>$</b> adb reboot</div>
+        </div>
+        <div class="phone"><img src="images/about.png" alt=""></div>
+      </div>
+    </div>
+  </div>
+  <section id="features"><div class="wrap">
+    <div class="label">Features</div>
+    <h2 class="title">What the guide covers</h2>
+    <p class="lead">The whole route up to a finished installation, with the original source of every file.</p>
+    <div class="grid3">
+<div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg></div><h3>Illustrated guide</h3><p>26 pages, from the first check to the first start, with troubleshooting.</p></div>
+<div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Checksums</h3><p>A SHA-256 value for every file, so a copy from another mirror can be compared.</p></div>
+<div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M3 4h18v3H3zM10 11h4"/></svg></div><h3>Kept copies</h3><p>TWRP and Magisk are attached to the release. The official TWRP pages for this phone are gone.</p></div>
+<div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg></div><h3>Backup first</h3><p>How to copy the partitions before anything is erased. Restoring them was not tested.</p></div>
+<div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></div><h3>Boot image converter</h3><p><code class="k">elf2boot.py</code> repacks Sony's boot image so Magisk can patch it.</p></div>
+<div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M7 11l5-5 5 5"/></svg></div><h3>From KitKat</h3><p>How to reach Android 5.1.1 first. This chapter is unverified and says so.</p></div>
+    </div>
+  </div></section>
+  <section id="how"><div class="wrap">
+    <div class="label">How it works</div>
+    <h2 class="title">Three stages</h2>
+    <p class="lead">This is only the outline. Follow the commands in the guide.</p>
+    <div class="card warn"><p><b>The installation erases the phone and can make it unusable.</b> It was carried out on one D2302 with an unlocked bootloader and firmware 18.6.A.0.182. No warranty.</p></div>
+    <div class="steps">
+<div class="card step"><h3>Prepare</h3><p>Unlock the bootloader, check the firmware version and verify the files.</p></div>
+<div class="card step"><h3>Back up</h3><p>Start TWRP from memory and copy the partitions to the computer.</p></div>
+<div class="card step"><h3>Install</h3><p>Erase the old system, then install LineageOS and Open GApps.</p></div>
+    </div>
+  </div></section>
+  <section id="files"><div class="wrap">
+    <div class="label">Files</div>
+    <h2 class="title">Get the files</h2>
+    <p class="lead">Files that may be shared are attached to the release. The others link to their original source, with a SHA-256 value to compare.</p>
+    <div class="downloads">
+<div class="card dl"><h3>LineageOS 15.1</h3><p class="req">By f2065. Reference only</p><p class="hash">8c0c222956a3324555d27408ca82175951bf2f4ac2bde5ef6d14f8a14bbc41d7</p><div class="files"><a class="btn primary" href="https://f2065.ru/en/android/android_m2_en/"><span>Open the source</span><small>f2065.ru</small></a></div></div>
+<div class="card dl"><h3>Open GApps</h3><p class="req">ARM, 8.1, pico. Reference only</p><p class="hash">034c91278ab3c7f9af15fb8a77633dabaf490105cc42ad7d5be616220202f2d4</p><div class="files"><a class="btn primary" href="https://sourceforge.net/projects/opengapps/files/arm/20220215/"><span>Open the source</span><small>SourceForge</small></a></div></div>
+<div class="card dl"><h3>TWRP</h3><p class="req">By sgspluss and f2065</p><div class="files"><a class="btn primary" href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual/releases/download/v1.0.0%2B1/twrp-3.2.1-0-eagle.img"><span>TWRP 3.2.1, used here</span><small>.img · 15.9 MB</small></a><a class="btn" href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual/releases/download/v1.0.0%2B1/TWRP-eagle-20210118.rar"><span>TWRP 3.5.0, optional</span><small>.rar · 14.1 MB</small></a></div></div>
+<div class="card dl"><h3>Magisk 25.2</h3><p class="req">By topjohnwu. Only for root on Android 5.1.1</p><div class="files"><a class="btn primary" href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual/releases/download/v1.0.0%2B1/Magisk-v25.2.apk"><span>Magisk</span><small>.apk · 10.8 MB</small></a><a class="btn" href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual/releases/download/v1.0.0%2B1/elf2boot.py"><span>elf2boot.py</span><small>.py · 2.4 KB</small></a></div></div>
+    </div>
+    <p class="release-meta">Release <code>v1.0.0+1</code> · <a href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual/releases">Release notes, checksums and all files</a></p>
+  </div></section>
+  <section id="status"><div class="wrap">
+    <div class="label">Status</div>
+    <h2 class="title">What works, and what is not known</h2>
+    <p class="lead">Results from the phone this guide was written with.</p>
+    <div class="card table"><table>
+      <thead><tr><th>Area</th><th>State</th><th>Notes</th></tr></thead>
+      <tbody><tr><td>Android 8.1 and Google Play</td><td class="y">Works</td><td>Tested on one D2302</td></tr><tr><td>Wi-Fi, touch, adb</td><td class="y">Works</td><td>In daily use</td></tr><tr><td>Calls, SMS, mobile data</td><td class="n">Not tested</td><td>No SIM card was inserted</td></tr><tr><td>WhatsApp registration</td><td class="n">Refused</td><td>Cause unknown</td></tr><tr><td>Charging while switched off</td><td class="n">Faulty</td><td>Listed by the author of the build</td></tr><tr><td>Security updates</td><td class="n">Ended</td><td>Patch level 5 October 2021. Not suitable for banking</td></tr></tbody>
+    </table></div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="wordmark" style="font-size:13px">Xperia M2</span>
+    <span>Not affiliated with Sony, LineageOS or the authors of the linked files.</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual">GitHub</a>
+    <a href="https://github.com/muhammadzaini213/Reviving-Sony-Xperia-Dual/blob/main/LICENSE">GPL-3.0</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -10,6 +10,8 @@
 ![Linux](https://img.shields.io/badge/Linux-2d2d2d?style=for-the-badge&logo=linux&logoColor=fed001)
 ![License](https://img.shields.io/badge/GPL--3.0-fed001?style=for-the-badge&logo=gnu&logoColor=1a1a00)
 
+**[Open the website](https://muhammadzaini213.github.io/Reviving-Sony-Xperia-Dual/)**
+
 </div>
 
 ## Preview
@@ -98,7 +100,9 @@ adb reboot
 Reviving-Sony-Xperia-Dual/
 ├── docs/
 │   ├── Xperia-M2-Dual-LineageOS-Guide.pdf   # The full guide
-│   └── images/                              # Pictures for this page
+│   ├── index.html                           # The website
+│   ├── icon.png                             # Website icon
+│   └── images/                              # Pictures for both pages
 ├── tools/
 │   └── elf2boot.py                          # Sony ELF boot image -> Android boot image
 ├── LICENSE                                  # GPL-3.0
