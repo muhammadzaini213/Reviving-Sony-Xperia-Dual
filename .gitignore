@@ -1,0 +1,6 @@
+__pycache__/
+*.img
+*.zip
+*.apk
+*.rar
+backup/
